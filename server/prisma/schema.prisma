@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Uloga {
+  MARATONAC
+  VOLONTER
+}
+
+model Korisnik {
+  id        Int      @id @default(autoincrement())
+  naziv     String
+  email     String   @unique
+  lozinka   String
+  uloga     Uloga    @default(MARATONAC)
+  slika     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("korisnici")
+}
+
+model Dogadjaj {
+  id        Int      @id @default(autoincrement())
+  naziv     String
+  datum     DateTime
+  slika     String?
+  // Ruta kao niz koordinata, npr. [{ "lat": 44.81, "lng": 20.46 }, ...]
+  ruta      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("dogadjaji")
+}

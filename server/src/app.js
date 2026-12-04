@@ -1,11 +1,39 @@
+require('dotenv/config');
+const path = require('path');
 const express = require('express');
+const cors = require('cors');
+const multer = require('multer');
+
+const korisnikRouter = require('./routes/korisnik');
+const dogadjajRouter = require('./routes/dogadjaj');
+
 const app = express();
-const port = 8080;
+const port = process.env.PORT || 8080;
+
+app.use(cors());
+app.use(express.json());
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 app.get('/', (req, res) => {
-  res.send('Hello World!');
+  res.json({ status: 'ok' });
+});
+
+app.use('/api/v1/korisnik', korisnikRouter);
+app.use('/api/v1/dogadjaj', dogadjajRouter);
+
+app.use((req, res) => {
+  res.status(404).json({ greska: 'Ruta ne postoji' });
+});
+
+// Express 5 automatski prosledjuje greske iz async handlera ovde
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError || err.message === 'Dozvoljene su samo slike') {
+    return res.status(400).json({ greska: err.message });
+  }
+  console.error(err);
+  res.status(500).json({ greska: 'Greska na serveru' });
 });
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
+  console.log(`Server radi na http://localhost:${port}`);
 });
