@@ -19,8 +19,12 @@ model Korisnik {
   lozinka   String
   uloga     Uloga    @default(MARATONAC)
   slika     String?
+  telefon   String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  zahtevi   ZahtevZaPomoc[]
+  poruke    Poruka[]
 
   @@map("korisnici")
 }
@@ -35,5 +39,46 @@ model Dogadjaj {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  zahtevi   ZahtevZaPomoc[]
+
   @@map("dogadjaji")
+}
+
+enum StatusZahteva {
+  NOV
+  POSLATO
+  OTKAZAN
+}
+
+// Maratonac trazi pomoc na stazi; volonter vidi lokaciju i salje obavestenje
+model ZahtevZaPomoc {
+  id         Int           @id @default(autoincrement())
+  korisnikId Int
+  korisnik   Korisnik      @relation(fields: [korisnikId], references: [id], onDelete: Cascade)
+  dogadjajId Int
+  dogadjaj   Dogadjaj      @relation(fields: [dogadjajId], references: [id], onDelete: Cascade)
+  lat        Float
+  lng        Float
+  // Predjeni kilometri u trenutku zahteva
+  kilometar  Float?
+  status     StatusZahteva @default(NOV)
+  poruke     Poruka[]
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([dogadjajId, status])
+  @@map("zahtevi_za_pomoc")
+}
+
+// Obavestenje koje volonter salje maratoncu u okviru zahteva
+model Poruka {
+  id        Int           @id @default(autoincrement())
+  zahtevId  Int
+  zahtev    ZahtevZaPomoc @relation(fields: [zahtevId], references: [id], onDelete: Cascade)
+  autorId   Int
+  autor     Korisnik      @relation(fields: [autorId], references: [id], onDelete: Cascade)
+  tekst     String
+  createdAt DateTime      @default(now())
+
+  @@map("poruke")
 }

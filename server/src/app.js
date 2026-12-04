@@ -6,6 +6,7 @@ const multer = require('multer');
 
 const korisnikRouter = require('./routes/korisnik');
 const dogadjajRouter = require('./routes/dogadjaj');
+const zahtevRouter = require('./routes/zahtev');
 
 const app = express();
 const port = process.env.PORT || 8080;
@@ -20,6 +21,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/v1/korisnik', korisnikRouter);
 app.use('/api/v1/dogadjaj', dogadjajRouter);
+app.use('/api/v1/zahtev', zahtevRouter);
 
 app.use((req, res) => {
   res.status(404).json({ greska: 'Ruta ne postoji' });
