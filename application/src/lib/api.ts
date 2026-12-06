@@ -101,13 +101,9 @@ export const api = {
     telefon?: string;
   }) => request<Prijavljen>('POST', '/korisnik', podaci),
   ja: () => request<Korisnik>('GET', '/korisnik/me'),
-  promeniSliku: (uri: string, mime = 'image/jpeg') => {
-    const form = new FormData();
-    const ime = `slika.${mime.split('/')[1] ?? 'jpg'}`;
-    // React Native prihvata { uri, name, type } kao fajl u FormData
-    form.append('slika', { uri, name: ime, type: mime } as unknown as Blob);
-    return request<Korisnik>('PUT', '/korisnik', form);
-  },
+  // Slika ide kao base64 u JSON-u (isti put kao prijava), bez multipart upload-a
+  promeniSliku: (base64: string, mime = 'image/jpeg') =>
+    request<Korisnik>('PUT', '/korisnik', { slikaBase64: base64, slikaTip: mime }),
   obrisiNalog: (id: number) => request<void>('DELETE', `/korisnik/${id}`),
 
   dogadjaji: () => request<Dogadjaj[]>('GET', '/dogadjaj'),

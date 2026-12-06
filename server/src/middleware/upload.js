@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
@@ -21,4 +22,20 @@ const upload = multer({
   },
 });
 
+const EKSTENZIJE = { 'image/jpeg': '.jpg', 'image/jpg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/heic': '.heic' };
+
+// Cuva sliku poslatu kao base64 (JSON) i vraca ime fajla. Baca gresku ako je neispravna.
+function sacuvajBase64(base64, mime = 'image/jpeg') {
+  const ekstenzija = EKSTENZIJE[mime];
+  if (!ekstenzija) throw Object.assign(new Error('Dozvoljene su samo slike'), { status: 400 });
+  const bafer = Buffer.from(String(base64).replace(/^data:[^,]+,/, ''), 'base64');
+  if (bafer.length === 0 || bafer.length > 5 * 1024 * 1024) {
+    throw Object.assign(new Error('Slika mora biti manja od 5 MB'), { status: 400 });
+  }
+  const ime = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ekstenzija}`;
+  fs.writeFileSync(path.join(__dirname, '..', '..', 'uploads', ime), bafer);
+  return ime;
+}
+
 module.exports = upload;
+module.exports.sacuvajBase64 = sacuvajBase64;

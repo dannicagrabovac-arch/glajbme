@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const prisma = require('../prisma');
+const { sacuvajBase64 } = require('../middleware/upload');
 
 const ULOGE = ['MARATONAC', 'VOLONTER'];
 
@@ -18,8 +19,13 @@ function napraviToken(korisnik) {
   );
 }
 
-function putanjaSlike(file) {
-  return file ? `/uploads/${file.filename}` : undefined;
+// Slika stize ili kao multipart fajl (req.file) ili kao base64 u JSON telu (slikaBase64)
+function putanjaSlike(req) {
+  if (req.file) return `/uploads/${req.file.filename}`;
+  if (req.body.slikaBase64) {
+    return `/uploads/${sacuvajBase64(req.body.slikaBase64, req.body.slikaTip)}`;
+  }
+  return undefined;
 }
 
 // GET /korisnik/:id
@@ -52,7 +58,7 @@ async function registracija(req, res) {
       lozinka: await bcrypt.hash(lozinka, 10),
       uloga,
       telefon: telefon || undefined,
-      slika: putanjaSlike(req.file),
+      slika: putanjaSlike(req),
     },
     select: svojaPolja,
   });
@@ -108,7 +114,7 @@ async function izmeni(req, res) {
       uloga,
       telefon,
       lozinka: lozinka ? await bcrypt.hash(lozinka, 10) : undefined,
-      slika: putanjaSlike(req.file),
+      slika: putanjaSlike(req),
     },
     select: svojaPolja,
   });

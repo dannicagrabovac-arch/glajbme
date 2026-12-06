@@ -30,16 +30,17 @@ export default function PromenaSlike() {
       mediaTypes: ['images'],
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.8,
+      quality: 0.7,
+      base64: true,
     });
     if (!rezultat.canceled) setIzabrana(rezultat.assets[0]);
   }
 
   async function sacuvaj() {
-    if (!izabrana) return;
+    if (!izabrana?.base64) return;
     setSalje(true);
     try {
-      osveziKorisnika(await api.promeniSliku(izabrana.uri, izabrana.mimeType ?? 'image/jpeg'));
+      osveziKorisnika(await api.promeniSliku(izabrana.base64, izabrana.mimeType ?? 'image/jpeg'));
       router.back();
     } catch (e) {
       Alert.alert('Greška', e instanceof Error ? e.message : 'Slika nije sačuvana.');

@@ -110,7 +110,7 @@ export default function Dogadjaji() {
 
       <View style={[styles.sadrzaj, styles.sirina]}>
         <View style={styles.naslov}>
-          <AppText variant="display">Događaji</AppText>
+          <AppText variant="display">Dogadjaji</AppText>
           <AppText variant="body" color="textMuted">
             {korisnik.uloga === 'VOLONTER'
               ? 'Izaberi trku na kojoj pomažeš.'
