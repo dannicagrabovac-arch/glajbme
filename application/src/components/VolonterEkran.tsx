@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { Fonts, Radius } from '@/constants/theme';
 import { useLokacija } from '@/hooks/use-location';
+import { usePomocUBlizini } from '@/hooks/use-pomoc-u-blizini';
 import { usePoll } from '@/hooks/use-poll';
 import { useTheme } from '@/hooks/use-theme';
 import { api, type Dogadjaj, type Zahtev } from '@/lib/api';
@@ -55,6 +56,8 @@ export function VolonterEkran({ dogadjaj }: { dogadjaj: Dogadjaj }) {
   const { pozicija } = useLokacija(true);
 
   usePoll(async () => setZahtevi(await api.zahtevi(dogadjaj.id)), 5000);
+
+  usePomocUBlizini(zahtevi, pozicija);
 
   const aktivni = useMemo(() => zahtevi.filter((z) => z.status === 'NOV'), [zahtevi]);
   const izabran = zahtevi.find((z) => z.id === izabranId) ?? null;

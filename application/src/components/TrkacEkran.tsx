@@ -9,6 +9,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Brand, Radius } from '@/constants/theme';
 import { usePoll } from '@/hooks/use-poll';
+import { useCetvrtine } from '@/hooks/use-cetvrtine';
 import { useRunTracker } from '@/hooks/use-run-tracker';
 import { useTheme } from '@/hooks/use-theme';
 import { api, type Dogadjaj, type Zahtev } from '@/lib/api';
@@ -52,6 +53,8 @@ export function TrkacEkran({ dogadjaj }: { dogadjaj: Dogadjaj }) {
 
   const run = useRunTracker(dogadjaj.ruta);
   const imaGps = run.pozicija != null;
+  // obavestenje na svaku cetvrtinu staze (tek kad stigne prvi GPS signal)
+  useCetvrtine(run.predjenoKm, run.ukupnoKm, run.preostaloKm, imaGps);
   const tempo = run.brzinaKmh != null ? formatTempo(run.brzinaKmh) : null;
   // savet se osvežava na pola minuta, ne svake sekunde
   const kljucVremena = Math.floor(run.sekunde / 30);
