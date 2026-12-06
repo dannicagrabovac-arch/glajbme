@@ -22,11 +22,11 @@ export function AuthLayout({ naslov, opis, children }: Props) {
         contentContainerStyle={styles.scroll}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
-        <View style={[styles.zaglavlje, { backgroundColor: theme.soft, paddingTop: insets.top + 36 }]}>
+        <View style={[styles.zaglavlje, { backgroundColor: theme.soft, paddingTop: insets.top + 28 }]}>
           <View style={[styles.krug, styles.krugGore, { backgroundColor: theme.tint }]} />
           <View style={[styles.krug, styles.krugDole, { backgroundColor: theme.success }]} />
           <Animated.View entering={FadeIn.duration(500)}>
-            <Logo size={40} />
+            <Logo size={76} />
           </Animated.View>
           <Animated.View entering={FadeInDown.delay(120).duration(420)} style={styles.tekst}>
             <AppText variant="title" style={styles.center}>
