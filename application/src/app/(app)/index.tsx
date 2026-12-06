@@ -15,11 +15,15 @@ import { useTheme } from '@/hooks/use-theme';
 import { api, type Dogadjaj } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { slikaUrl } from '@/lib/config';
-import { formatDatum } from '@/lib/geo';
+import { duzinaRute, formatDatum, formatKm } from '@/lib/geo';
+
+const MESECI_KRATKO = ['JAN', 'FEB', 'MAR', 'APR', 'MAJ', 'JUN', 'JUL', 'AVG', 'SEP', 'OKT', 'NOV', 'DEC'];
 
 function DogadjajKartica({ dogadjaj }: { dogadjaj: Dogadjaj }) {
   const theme = useTheme();
   const slika = slikaUrl(dogadjaj.slika);
+  const datum = new Date(dogadjaj.datum);
+  const km = duzinaRute(dogadjaj.ruta) / 1000;
   return (
     <Pressable
       accessibilityRole="button"
@@ -27,26 +31,58 @@ function DogadjajKartica({ dogadjaj }: { dogadjaj: Dogadjaj }) {
       onPress={() => router.push({ pathname: '/dogadjaj/[id]', params: { id: String(dogadjaj.id) } })}
       style={({ pressed }) => [
         styles.kartica,
-        { backgroundColor: theme.card, borderColor: theme.cardBorder, opacity: pressed ? 0.8 : 1 },
+        {
+          backgroundColor: theme.card,
+          borderColor: theme.cardBorder,
+          transform: [{ scale: pressed ? 0.98 : 1 }],
+        },
       ]}>
-      <View style={styles.slicica}>
+      <View style={styles.naslovnaSlika}>
         {slika ? (
           <Image source={{ uri: slika }} style={StyleSheet.absoluteFill} contentFit="cover" />
         ) : (
-          <LinearGradient colors={[Brand.blue, Brand.green]} style={[StyleSheet.absoluteFill, styles.centar]}>
-            <Ionicons name="flag" size={26} color="#ffffff" />
+          <LinearGradient
+            colors={[Brand.navy, Brand.blue, Brand.green]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={StyleSheet.absoluteFill}>
+            <Ionicons name="trail-sign" size={120} color="rgba(255,255,255,0.14)" style={styles.pozadinskaIkona} />
           </LinearGradient>
         )}
+        <LinearGradient colors={['rgba(1,22,39,0)', 'rgba(1,22,39,0.55)']} style={styles.zasenjenje} />
+
+        <View style={styles.datumOznaka}>
+          <AppText variant="title" style={{ color: Brand.ink, lineHeight: 26 }}>
+            {datum.getDate()}
+          </AppText>
+          <AppText variant="label" style={{ color: Brand.navy }}>
+            {MESECI_KRATKO[datum.getMonth()]}
+          </AppText>
+        </View>
       </View>
+
       <View style={styles.tekstKartice}>
-        <AppText variant="heading" numberOfLines={2}>
-          {dogadjaj.naziv}
-        </AppText>
-        <AppText variant="small" color="textMuted">
-          {formatDatum(dogadjaj.datum)}
-        </AppText>
+        <View style={styles.naslovRed}>
+          <AppText variant="heading" numberOfLines={2} style={styles.flex}>
+            {dogadjaj.naziv}
+          </AppText>
+          <View style={[styles.strelica, { backgroundColor: theme.primary }]}>
+            <Ionicons name="arrow-forward" size={18} color={theme.onPrimary} />
+          </View>
+        </View>
+        <View style={styles.meta}>
+          <View style={[styles.cip, { backgroundColor: theme.soft }]}>
+            <Ionicons name="calendar-outline" size={14} color={theme.accent} />
+            <AppText variant="smallBold">{formatDatum(dogadjaj.datum)}</AppText>
+          </View>
+          {km > 0 ? (
+            <View style={[styles.cip, { backgroundColor: theme.soft }]}>
+              <Ionicons name="navigate-outline" size={14} color={theme.accent} />
+              <AppText variant="smallBold">{formatKm(km)} km</AppText>
+            </View>
+          ) : null}
+        </View>
       </View>
-      <Ionicons name="chevron-forward" size={22} color={theme.text} />
     </Pressable>
   );
 }
@@ -86,6 +122,8 @@ export default function Dogadjaji() {
   return (
     <View style={[styles.flex, { backgroundColor: theme.background }]}>
       <View style={[styles.zaglavlje, { backgroundColor: theme.soft, paddingTop: insets.top + 12 }]}>
+        <View style={[styles.krug, styles.krugGore, { backgroundColor: theme.tint }]} />
+        <View style={[styles.krug, styles.krugDole, { backgroundColor: theme.success }]} />
         <View style={styles.sirina}>
           <View style={styles.podesavanja}>
             <IconButton
@@ -97,20 +135,38 @@ export default function Dogadjaji() {
             />
           </View>
           <View style={styles.profil}>
-            <Avatar naziv={korisnik.naziv} slika={korisnik.slika} size={88} />
+            <View style={[styles.avatarOkvir, { backgroundColor: theme.card }]}>
+              <Avatar naziv={korisnik.naziv} slika={korisnik.slika} size={88} />
+            </View>
             <AppText variant="title" style={styles.centar}>
               {korisnik.naziv}
             </AppText>
-            <AppText variant="bodyBold" color="accent">
-              {uloga}
-            </AppText>
+            <View style={[styles.uloga, { backgroundColor: theme.card }]}>
+              <Ionicons
+                name={korisnik.uloga === 'VOLONTER' ? 'heart' : 'walk'}
+                size={14}
+                color={theme.accent}
+              />
+              <AppText variant="label" color="accent">
+                {uloga}
+              </AppText>
+            </View>
           </View>
         </View>
       </View>
 
       <View style={[styles.sadrzaj, styles.sirina]}>
         <View style={styles.naslov}>
-          <AppText variant="display">Dogadjaji</AppText>
+          <View style={styles.naslovRed}>
+            <AppText variant="display">Događaji</AppText>
+            {dogadjaji && dogadjaji.length > 0 ? (
+              <View style={[styles.brojac, { backgroundColor: theme.primary }]}>
+                <AppText variant="smallBold" style={{ color: theme.onPrimary }}>
+                  {dogadjaji.length}
+                </AppText>
+              </View>
+            ) : null}
+          </View>
           <AppText variant="body" color="textMuted">
             {korisnik.uloga === 'VOLONTER'
               ? 'Izaberi trku na kojoj pomažeš.'
@@ -136,7 +192,8 @@ export default function Dogadjaji() {
               keyExtractor={(d) => String(d.id)}
               renderItem={({ item }) => <DogadjajKartica dogadjaj={item} />}
               contentContainerStyle={styles.listaSadrzaj}
-              ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
+              ItemSeparatorComponent={() => <View style={{ height: 14 }} />}
+              showsVerticalScrollIndicator={false}
               refreshControl={
                 <RefreshControl
                   refreshing={osvezava}
@@ -149,9 +206,12 @@ export default function Dogadjaji() {
                 />
               }
               ListEmptyComponent={
-                <AppText variant="body" color="textMuted" style={styles.tekstSredina}>
-                  Trenutno nema događaja.
-                </AppText>
+                <View style={styles.prazno}>
+                  <Ionicons name="calendar-clear-outline" size={44} color={theme.textMuted} />
+                  <AppText variant="body" color="textMuted" style={styles.tekstSredina}>
+                    Trenutno nema događaja.
+                  </AppText>
+                </View>
               }
             />
           )}
@@ -169,24 +229,72 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 40,
     paddingBottom: 24,
     alignItems: 'center',
+    overflow: 'hidden',
   },
+  krug: { position: 'absolute', borderRadius: 999, opacity: 0.16 },
+  krugGore: { width: 220, height: 220, top: -90, left: -70 },
+  krugDole: { width: 160, height: 160, bottom: -60, right: -40 },
   podesavanja: { alignItems: 'flex-end', paddingHorizontal: 22 },
-  profil: { alignItems: 'center', gap: 4, marginTop: -12 },
+  profil: { alignItems: 'center', gap: 6, marginTop: -12 },
+  avatarOkvir: { padding: 4, borderRadius: 999 },
+  uloga: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
   centar: { alignItems: 'center', justifyContent: 'center', textAlign: 'center' },
   sadrzaj: { flex: 1, paddingHorizontal: 22, paddingTop: 22, paddingBottom: 16, gap: 14 },
   naslov: { gap: 2 },
+  naslovRed: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  brojac: {
+    minWidth: 28,
+    height: 28,
+    borderRadius: 14,
+    paddingHorizontal: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   lista: { flex: 1, borderRadius: Radius.xl, overflow: 'hidden' },
   listaSadrzaj: { padding: 14, flexGrow: 1 },
   kartica: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    padding: 12,
     borderRadius: Radius.lg,
     borderWidth: 1,
+    overflow: 'hidden',
+    shadowColor: '#011627',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
   },
-  slicica: { width: 60, height: 60, borderRadius: Radius.md, overflow: 'hidden' },
-  tekstKartice: { flex: 1, gap: 2 },
+  naslovnaSlika: { height: 120 },
+  pozadinskaIkona: { position: 'absolute', right: -10, bottom: -20 },
+  zasenjenje: { ...StyleSheet.absoluteFill },
+  datumOznaka: {
+    position: 'absolute',
+    top: 12,
+    left: 12,
+    alignItems: 'center',
+    minWidth: 52,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: Radius.md,
+    backgroundColor: 'rgba(255,255,255,0.95)',
+  },
+  tekstKartice: { padding: 14, gap: 10 },
+  strelica: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  meta: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  cip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  prazno: { alignItems: 'center', justifyContent: 'center', gap: 8, padding: 24, flex: 1 },
   poruka: { padding: 24, gap: 16 },
   tekstSredina: { textAlign: 'center', padding: 24 },
 });
