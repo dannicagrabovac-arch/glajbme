@@ -1,4 +1,6 @@
+import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
@@ -8,7 +10,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { Screen } from '@/components/ui/Screen';
-import { Radius } from '@/constants/theme';
+import { Brand, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -61,16 +63,38 @@ export default function PromenaSlike() {
       </AppText>
 
       <View style={[styles.pregled, { backgroundColor: theme.soft }]}>
-        <Avatar naziv={korisnik.naziv} slika={korisnik.slika} uri={izabrana?.uri} size={120} />
+        <View style={[styles.krug, styles.krugGore, { backgroundColor: theme.tint }]} />
+        <View style={[styles.krug, styles.krugDole, { backgroundColor: theme.success }]} />
+        <LinearGradient
+          colors={[Brand.blue, Brand.green]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.prsten}>
+          <View style={[styles.okvir, { backgroundColor: theme.card }]}>
+            <Avatar naziv={korisnik.naziv} slika={korisnik.slika} uri={izabrana?.uri} size={132} />
+          </View>
+        </LinearGradient>
         <AppText variant="heading">Pregled profilne slike</AppText>
-        <AppText variant="small" color="textMuted">
-          {izabrana ? 'Izabrana fotografija' : 'Trenutna fotografija'}
-        </AppText>
+        <View style={[styles.status, { backgroundColor: theme.card }]}>
+          <Ionicons
+            name={izabrana ? 'checkmark-circle' : 'image-outline'}
+            size={14}
+            color={izabrana ? theme.success : theme.accent}
+          />
+          <AppText variant="label" color={izabrana ? 'text' : 'accent'}>
+            {izabrana ? 'Izabrana fotografija' : 'Trenutna fotografija'}
+          </AppText>
+        </View>
       </View>
 
       <View style={styles.dugmad}>
-        <Button title="Izaberi fotografiju" variant="soft" onPress={izaberi} />
-        <Button title="Sačuvaj sliku" variant="primary" onPress={sacuvaj} disabled={!izabrana} loading={salje} />
+        <Button
+          title="Izaberi fotografiju"
+          variant="soft"
+          onPress={izaberi}
+          icon={<Ionicons name="images-outline" size={20} color={theme.text} />}
+        />
+        <Button title="Sačuvaj sliku" variant="gradient" onPress={sacuvaj} disabled={!izabrana} loading={salje} />
         <Button title="Otkaži" variant="soft" onPress={() => router.back()} />
       </View>
     </Screen>
@@ -80,6 +104,19 @@ export default function PromenaSlike() {
 const styles = StyleSheet.create({
   vrh: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   naslov: { marginTop: 18, marginBottom: 18 },
-  pregled: { alignItems: 'center', gap: 6, padding: 24, borderRadius: Radius.xl },
+  pregled: { alignItems: 'center', gap: 10, padding: 28, borderRadius: Radius.xl, overflow: 'hidden' },
+  krug: { position: 'absolute', borderRadius: 999, opacity: 0.16 },
+  krugGore: { width: 180, height: 180, top: -70, left: -60 },
+  krugDole: { width: 140, height: 140, bottom: -50, right: -40 },
+  prsten: { padding: 4, borderRadius: 999 },
+  okvir: { padding: 4, borderRadius: 999 },
+  status: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
   dugmad: { gap: 10, marginTop: 14 },
 });

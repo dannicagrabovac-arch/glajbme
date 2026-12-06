@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -33,10 +34,12 @@ export default function Registracija() {
 
   return (
     <AuthLayout naslov="Napravite novi nalog" opis="Unesite vaše podatke da bi ste napravili novi nalog">
-      <Input value={naziv} onChangeText={setNaziv} placeholder="Ime Prezime" autoComplete="name" textContentType="name" />
+      <Input value={naziv} onChangeText={setNaziv} icon="person-outline"
+        placeholder="Ime Prezime" autoComplete="name" textContentType="name" />
       <Input
         value={email}
         onChangeText={setEmail}
+        icon="mail-outline"
         placeholder="email@domain.com"
         keyboardType="email-address"
         autoCapitalize="none"
@@ -55,6 +58,11 @@ export default function Registracija() {
               accessibilityState={{ selected: aktivna }}
               onPress={() => setUloga(u.vrednost)}
               style={[styles.uloga, aktivna && { backgroundColor: theme.primary }]}>
+              <Ionicons
+                name={u.vrednost === 'VOLONTER' ? 'heart-outline' : 'walk-outline'}
+                size={18}
+                color={aktivna ? theme.onPrimary : theme.text}
+              />
               <AppText variant="bodyBold" style={{ color: aktivna ? theme.onPrimary : theme.text }}>
                 {u.naziv}
               </AppText>
@@ -64,9 +72,12 @@ export default function Registracija() {
       </View>
 
       {greska ? (
-        <AppText variant="small" color="danger">
-          {greska}
-        </AppText>
+        <View style={[styles.greska, { backgroundColor: theme.dangerSoft }]}>
+          <Ionicons name="alert-circle" size={18} color={theme.onDangerSoft} />
+          <AppText variant="small" style={[styles.greskaTekst, { color: theme.onDangerSoft }]}>
+            {greska}
+          </AppText>
+        </View>
       ) : null}
       <Button title="Nastavi dalje" onPress={dalje} />
       <AppText variant="small" color="textMuted" style={styles.uslovi}>
@@ -79,6 +90,16 @@ export default function Registracija() {
 
 const styles = StyleSheet.create({
   uloge: { flexDirection: 'row', borderRadius: Radius.md, padding: 4, gap: 4 },
-  uloga: { flex: 1, minHeight: 44, borderRadius: Radius.sm, alignItems: 'center', justifyContent: 'center' },
+  uloga: {
+    flex: 1,
+    minHeight: 46,
+    borderRadius: Radius.sm,
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  greska: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: Radius.md },
+  greskaTekst: { flex: 1 },
   uslovi: { textAlign: 'center', paddingHorizontal: 12 },
 });

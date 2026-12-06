@@ -2,7 +2,7 @@ import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 
 import { AuthLayout } from '@/components/AuthLayout';
-import { AppText } from '@/components/ui/AppText';
+import { Greska } from '@/components/ui/Greska';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useAuth } from '@/lib/auth';
@@ -25,20 +25,17 @@ export default function Lozinka() {
 
   return (
     <AuthLayout naslov="Unesite šifru" opis="Unesite novu šifru i potvrdite je">
-      <Input value={lozinka} onChangeText={setLozinka} placeholder="Šifra" secureTextEntry textContentType="newPassword" />
+      <Input value={lozinka} onChangeText={setLozinka} icon="lock-closed-outline" placeholder="Šifra" secureTextEntry textContentType="newPassword" />
       <Input
         value={potvrda}
         onChangeText={setPotvrda}
+        icon="shield-checkmark-outline"
         placeholder="Potvrdite šifru"
         secureTextEntry
         textContentType="newPassword"
         onSubmitEditing={potvrdi}
       />
-      {greska ? (
-        <AppText variant="small" color="danger">
-          {greska}
-        </AppText>
-      ) : null}
+      {greska ? <Greska tekst={greska} /> : null}
       <Button title="Potvrdi" onPress={potvrdi} />
     </AuthLayout>
   );

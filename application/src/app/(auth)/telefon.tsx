@@ -1,11 +1,12 @@
 import { Redirect } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
+import { AuthLayout } from '@/components/AuthLayout';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Screen } from '@/components/ui/Screen';
+import { Greska } from '@/components/ui/Greska';
 import { useAuth } from '@/lib/auth';
 
 export default function Telefon() {
@@ -30,46 +31,38 @@ export default function Telefon() {
   }
 
   return (
-    <Screen contentStyle={styles.content}>
-      <View style={styles.form}>
-        <AppText variant="label" color="accent">
-          Korak 3 od 3
-        </AppText>
-        <AppText variant="display">Dodaj broj telefona</AppText>
-        <AppText variant="body" color="textMuted">
-          {nacrt.uloga === 'VOLONTER'
-            ? 'Unesi kontakt telefon da te organizatori mogu kontaktirati.'
-            : 'Unesi kontakt telefon da volonter može da te kontaktira ako zatražiš pomoć.'}
-        </AppText>
-        <View style={styles.polje}>
-          <Input
-            label="Broj telefona"
-            prefix="+381"
-            value={broj}
-            onChangeText={setBroj}
-            placeholder="6X XXX XXXX"
-            keyboardType="phone-pad"
-            autoComplete="tel"
-            textContentType="telephoneNumber"
-            onSubmitEditing={zavrsi}
-          />
-        </View>
-        {greska ? (
-          <AppText variant="small" color="danger">
-            {greska}
-          </AppText>
-        ) : null}
-        <Button title="Završi registraciju" variant="gradient" onPress={zavrsi} loading={salje} />
-        <AppText variant="smallBold" color="textMuted">
-          Sledeće: izbor događaja
-        </AppText>
-      </View>
-    </Screen>
+    <AuthLayout
+      naslov="Dodaj broj telefona"
+      opis={
+        nacrt.uloga === 'VOLONTER'
+          ? 'Unesi kontakt telefon da te organizatori mogu kontaktirati.'
+          : 'Unesi kontakt telefon da volonter može da te kontaktira ako zatražiš pomoć.'
+      }>
+      <AppText variant="label" color="accent" style={styles.korak}>
+        Korak 3 od 3
+      </AppText>
+      <Input
+        label="Broj telefona"
+        icon="call-outline"
+        prefix="+381"
+        value={broj}
+        onChangeText={setBroj}
+        placeholder="6X XXX XXXX"
+        keyboardType="phone-pad"
+        autoComplete="tel"
+        textContentType="telephoneNumber"
+        onSubmitEditing={zavrsi}
+      />
+      {greska ? <Greska tekst={greska} /> : null}
+      <Button title="Završi registraciju" variant="gradient" onPress={zavrsi} loading={salje} />
+      <AppText variant="smallBold" color="textMuted" style={styles.sledece}>
+        Sledeće: izbor događaja
+      </AppText>
+    </AuthLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { justifyContent: 'center' },
-  form: { gap: 12 },
-  polje: { marginTop: 8 },
+  korak: { textAlign: 'center' },
+  sledece: { textAlign: 'center' },
 });
