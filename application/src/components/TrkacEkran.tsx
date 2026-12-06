@@ -9,6 +9,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Brand, Radius } from '@/constants/theme';
 import { usePoll } from '@/hooks/use-poll';
+import { usePorukeVolontera } from '@/hooks/use-poruke-volontera';
 import { useCetvrtine } from '@/hooks/use-cetvrtine';
 import { useRunTracker } from '@/hooks/use-run-tracker';
 import { useTheme } from '@/hooks/use-theme';
@@ -118,6 +119,9 @@ export function TrkacEkran({ dogadjaj }: { dogadjaj: Dogadjaj }) {
       setSaljeZahtev(false);
     }
   }, [zahtev]);
+
+  // obavestenje kad volonter odgovori na zahtev
+  usePorukeVolontera(zahtev);
 
   const poslednjaPoruka = zahtev?.poruke[zahtev.poruke.length - 1];
 
