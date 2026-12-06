@@ -3,13 +3,15 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
+import { PressableScale } from '@/components/ui/PressableScale';
 import { Brand, MaxContentWidth, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { api, type Dogadjaj } from '@/lib/api';
@@ -19,27 +21,22 @@ import { duzinaRute, formatDatum, formatKm } from '@/lib/geo';
 
 const MESECI_KRATKO = ['JAN', 'FEB', 'MAR', 'APR', 'MAJ', 'JUN', 'JUL', 'AVG', 'SEP', 'OKT', 'NOV', 'DEC'];
 
-function DogadjajKartica({ dogadjaj }: { dogadjaj: Dogadjaj }) {
+function DogadjajKartica({ dogadjaj, index }: { dogadjaj: Dogadjaj; index: number }) {
   const theme = useTheme();
   const slika = slikaUrl(dogadjaj.slika);
   const datum = new Date(dogadjaj.datum);
   const km = duzinaRute(dogadjaj.ruta) / 1000;
   return (
-    <Pressable
+    <Animated.View entering={FadeInDown.delay(Math.min(index, 6) * 70 + 120).duration(420)}>
+    <PressableScale
+      scale={0.975}
       accessibilityRole="button"
       accessibilityLabel={`${dogadjaj.naziv}, ${formatDatum(dogadjaj.datum)}`}
       onPress={() => router.push({ pathname: '/dogadjaj/[id]', params: { id: String(dogadjaj.id) } })}
-      style={({ pressed }) => [
-        styles.kartica,
-        {
-          backgroundColor: theme.card,
-          borderColor: theme.cardBorder,
-          transform: [{ scale: pressed ? 0.98 : 1 }],
-        },
-      ]}>
+      style={[styles.kartica, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
       <View style={styles.naslovnaSlika}>
         {slika ? (
-          <Image source={{ uri: slika }} style={StyleSheet.absoluteFill} contentFit="cover" />
+          <Image source={{ uri: slika }} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} />
         ) : (
           <LinearGradient
             colors={[Brand.navy, Brand.blue, Brand.green]}
@@ -83,7 +80,8 @@ function DogadjajKartica({ dogadjaj }: { dogadjaj: Dogadjaj }) {
           ) : null}
         </View>
       </View>
-    </Pressable>
+    </PressableScale>
+    </Animated.View>
   );
 }
 
@@ -134,10 +132,10 @@ export default function Dogadjaji() {
               style={{ backgroundColor: theme.card }}
             />
           </View>
-          <View style={styles.profil}>
-            <View style={[styles.avatarOkvir, { backgroundColor: theme.card }]}>
+          <Animated.View entering={FadeIn.duration(500)} style={styles.profil}>
+            <Animated.View entering={FadeIn.delay(100).duration(450)} style={[styles.avatarOkvir, { backgroundColor: theme.card }]}>
               <Avatar naziv={korisnik.naziv} slika={korisnik.slika} size={88} />
-            </View>
+            </Animated.View>
             <AppText variant="title" style={styles.centar}>
               {korisnik.naziv}
             </AppText>
@@ -151,12 +149,12 @@ export default function Dogadjaji() {
                 {uloga}
               </AppText>
             </View>
-          </View>
+          </Animated.View>
         </View>
       </View>
 
       <View style={[styles.sadrzaj, styles.sirina]}>
-        <View style={styles.naslov}>
+        <Animated.View entering={FadeInDown.delay(80).duration(400)} style={styles.naslov}>
           <View style={styles.naslovRed}>
             <AppText variant="display">Događaji</AppText>
             {dogadjaji && dogadjaji.length > 0 ? (
@@ -172,7 +170,7 @@ export default function Dogadjaji() {
               ? 'Izaberi trku na kojoj pomažeš.'
               : 'Izaberi trku koju želiš da pratiš.'}
           </AppText>
-        </View>
+        </Animated.View>
 
         <View style={[styles.lista, { backgroundColor: theme.soft }]}>
           {dogadjaji === null && !greska ? (
@@ -190,7 +188,7 @@ export default function Dogadjaji() {
             <FlatList
               data={dogadjaji ?? []}
               keyExtractor={(d) => String(d.id)}
-              renderItem={({ item }) => <DogadjajKartica dogadjaj={item} />}
+              renderItem={({ item, index }) => <DogadjajKartica dogadjaj={item} index={index} />}
               contentContainerStyle={styles.listaSadrzaj}
               ItemSeparatorComponent={() => <View style={{ height: 14 }} />}
               showsVerticalScrollIndicator={false}

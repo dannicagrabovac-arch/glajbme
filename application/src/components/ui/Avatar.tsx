@@ -31,7 +31,7 @@ export function Avatar({ naziv, slika, uri, size = 48 }: Props) {
         { width: size, height: size, borderRadius: size / 2, backgroundColor: theme.soft },
       ]}>
       {izvor ? (
-        <Image source={{ uri: izvor }} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <Image source={{ uri: izvor }} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
       ) : (
         <AppText variant="heading" style={{ color: Brand.navy, fontSize: size * 0.36 }}>
           {inicijali || '?'}

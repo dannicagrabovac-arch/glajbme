@@ -1,7 +1,8 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { ActivityIndicator, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
+import { PressableScale } from '@/components/ui/PressableScale';
 import { Brand, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -35,16 +36,12 @@ export function Button({ title, onPress, variant = 'primary', loading, disabled,
   }[variant];
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityState={{ disabled: !!nema }}
       onPress={onPress}
       disabled={nema}
-      style={({ pressed }) => [
-        styles.base,
-        { backgroundColor: bg, opacity: nema ? 0.6 : pressed ? 0.85 : 1 },
-        style,
-      ]}>
+      style={[styles.base, { backgroundColor: bg, opacity: nema ? 0.6 : 1 }, style]}>
       {variant === 'gradient' && (
         <LinearGradient
           colors={[Brand.blue, Brand.green]}
@@ -59,7 +56,7 @@ export function Button({ title, onPress, variant = 'primary', loading, disabled,
           {title}
         </AppText>
       </View>
-    </Pressable>
+    </PressableScale>
   );
 }
 

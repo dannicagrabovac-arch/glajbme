@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import Animated, { interpolateColor, useAnimatedStyle, useDerivedValue, withTiming } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { Fonts, Radius } from '@/constants/theme';
@@ -19,18 +20,16 @@ export function Input({ label, prefix, icon, style, ...rest }: Props) {
   const [fokus, setFokus] = useState(false);
   const [vidljiva, setVidljiva] = useState(false);
   const lozinka = !!rest.secureTextEntry;
+  const napredak = useDerivedValue(() => withTiming(fokus ? 1 : 0, { duration: 180 }), [fokus]);
+  const okvir = useAnimatedStyle(() => ({
+    borderColor: interpolateColor(napredak.value, [0, 1], [theme.inputBorder, theme.tint]),
+    transform: [{ scale: 1 + napredak.value * 0.008 }],
+  }));
 
   return (
     <View style={styles.wrap}>
       {label ? <AppText variant="smallBold">{label}</AppText> : null}
-      <View
-        style={[
-          styles.field,
-          {
-            backgroundColor: theme.input,
-            borderColor: fokus ? theme.tint : theme.inputBorder,
-          },
-        ]}>
+      <Animated.View style={[styles.field, { backgroundColor: theme.input }, okvir]}>
         {icon ? (
           <Ionicons name={icon} size={20} color={fokus ? theme.tint : theme.placeholder} style={styles.ikona} />
         ) : null}
@@ -63,7 +62,7 @@ export function Input({ label, prefix, icon, style, ...rest }: Props) {
             <Ionicons name={vidljiva ? 'eye-off-outline' : 'eye-outline'} size={20} color={theme.placeholder} />
           </Pressable>
         ) : null}
-      </View>
+      </Animated.View>
     </View>
   );
 }

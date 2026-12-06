@@ -1,12 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
+import { PressableScale } from '@/components/ui/PressableScale';
 import { Screen } from '@/components/ui/Screen';
 import { Brand, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -48,7 +50,7 @@ export default function Podesavanja() {
         Podešavanja
       </AppText>
 
-      <View style={[styles.profil, { backgroundColor: theme.soft }]}>
+      <Animated.View entering={FadeInDown.delay(80).duration(420)} style={[styles.profil, { backgroundColor: theme.soft }]}>
         <View style={[styles.krug, styles.krugGore, { backgroundColor: theme.tint }]} />
         <View style={[styles.krug, styles.krugDole, { backgroundColor: theme.success }]} />
         <LinearGradient
@@ -56,9 +58,9 @@ export default function Podesavanja() {
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.prsten}>
-          <View style={[styles.okvir, { backgroundColor: theme.card }]}>
+          <Animated.View entering={FadeIn.delay(250).duration(450)} style={[styles.okvir, { backgroundColor: theme.card }]}>
             <Avatar naziv={korisnik.naziv} slika={korisnik.slika} size={64} />
-          </View>
+          </Animated.View>
         </LinearGradient>
         <View style={styles.flex}>
           <AppText variant="heading">{korisnik.naziv}</AppText>
@@ -77,15 +79,13 @@ export default function Podesavanja() {
             </View>
           ) : null}
         </View>
-      </View>
+      </Animated.View>
 
-      <Pressable
+      <Animated.View entering={FadeInDown.delay(180).duration(420)}>
+      <PressableScale
         accessibilityRole="button"
         onPress={() => router.push('/slika')}
-        style={({ pressed }) => [
-          styles.red,
-          { backgroundColor: theme.card, borderColor: theme.cardBorder, transform: [{ scale: pressed ? 0.98 : 1 }] },
-        ]}>
+        style={[styles.red, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
         <View style={[styles.ikona, { backgroundColor: theme.soft }]}>
           <Ionicons name="image-outline" size={20} color={theme.accent} />
         </View>
@@ -93,9 +93,10 @@ export default function Podesavanja() {
           Promeni sliku
         </AppText>
         <Ionicons name="chevron-forward" size={20} color={theme.textMuted} />
-      </Pressable>
+      </PressableScale>
+      </Animated.View>
 
-      <View style={styles.dno}>
+      <Animated.View entering={FadeInDown.delay(280).duration(420)} style={styles.dno}>
         <Button
           title="Odjavi se"
           variant="primary"
@@ -108,7 +109,7 @@ export default function Podesavanja() {
           onPress={obrisiNalog}
           icon={<Ionicons name="trash-outline" size={20} color={theme.onDangerSoft} />}
         />
-      </View>
+      </Animated.View>
     </Screen>
   );
 }

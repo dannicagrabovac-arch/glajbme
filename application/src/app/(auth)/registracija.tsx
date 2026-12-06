@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AuthLayout } from '@/components/AuthLayout';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { PressableScale } from '@/components/ui/PressableScale';
 import { Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { Uloga } from '@/lib/api';
@@ -52,7 +53,7 @@ export default function Registracija() {
         {ULOGE.map((u) => {
           const aktivna = u.vrednost === uloga;
           return (
-            <Pressable
+            <PressableScale
               key={u.vrednost}
               accessibilityRole="radio"
               accessibilityState={{ selected: aktivna }}
@@ -66,7 +67,7 @@ export default function Registracija() {
               <AppText variant="bodyBold" style={{ color: aktivna ? theme.onPrimary : theme.text }}>
                 {u.naziv}
               </AppText>
-            </Pressable>
+            </PressableScale>
           );
         })}
       </View>

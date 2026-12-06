@@ -1,3 +1,4 @@
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -24,18 +25,24 @@ export function AuthLayout({ naslov, opis, children }: Props) {
         <View style={[styles.zaglavlje, { backgroundColor: theme.soft, paddingTop: insets.top + 36 }]}>
           <View style={[styles.krug, styles.krugGore, { backgroundColor: theme.tint }]} />
           <View style={[styles.krug, styles.krugDole, { backgroundColor: theme.success }]} />
-          <Logo size={40} />
-          <View style={styles.tekst}>
+          <Animated.View entering={FadeIn.duration(500)}>
+            <Logo size={40} />
+          </Animated.View>
+          <Animated.View entering={FadeInDown.delay(120).duration(420)} style={styles.tekst}>
             <AppText variant="title" style={styles.center}>
               {naslov}
             </AppText>
             <AppText variant="body" color="textMuted" style={styles.center}>
               {opis}
             </AppText>
-          </View>
+          </Animated.View>
         </View>
 
-        <View style={[styles.form, { paddingBottom: insets.bottom + 24 }]}>{children}</View>
+        <Animated.View
+          entering={FadeInDown.delay(220).duration(450)}
+          style={[styles.form, { paddingBottom: insets.bottom + 24 }]}>
+          {children}
+        </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
   );

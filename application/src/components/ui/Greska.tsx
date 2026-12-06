@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { Radius } from '@/constants/theme';
@@ -9,12 +10,15 @@ import { useTheme } from '@/hooks/use-theme';
 export function Greska({ tekst }: { tekst: string }) {
   const theme = useTheme();
   return (
-    <View style={[styles.kutija, { backgroundColor: theme.dangerSoft }]}>
+    <Animated.View
+      entering={FadeInDown.duration(250)}
+      exiting={FadeOut.duration(150)}
+      style={[styles.kutija, { backgroundColor: theme.dangerSoft }]}>
       <Ionicons name="alert-circle" size={18} color={theme.onDangerSoft} />
       <AppText variant="small" style={[styles.tekst, { color: theme.onDangerSoft }]} accessibilityLiveRegion="polite">
         {tekst}
       </AppText>
-    </View>
+    </Animated.View>
   );
 }
 

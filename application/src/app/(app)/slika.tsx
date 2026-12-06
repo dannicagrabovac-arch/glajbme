@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { Avatar } from '@/components/ui/Avatar';
@@ -62,7 +63,7 @@ export default function PromenaSlike() {
         Promena slike
       </AppText>
 
-      <View style={[styles.pregled, { backgroundColor: theme.soft }]}>
+      <Animated.View entering={FadeInDown.delay(80).duration(420)} style={[styles.pregled, { backgroundColor: theme.soft }]}>
         <View style={[styles.krug, styles.krugGore, { backgroundColor: theme.tint }]} />
         <View style={[styles.krug, styles.krugDole, { backgroundColor: theme.success }]} />
         <LinearGradient
@@ -70,9 +71,12 @@ export default function PromenaSlike() {
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.prsten}>
-          <View style={[styles.okvir, { backgroundColor: theme.card }]}>
+          <Animated.View
+            key={izabrana?.uri ?? 'trenutna'}
+            entering={FadeIn.duration(300)}
+            style={[styles.okvir, { backgroundColor: theme.card }]}>
             <Avatar naziv={korisnik.naziv} slika={korisnik.slika} uri={izabrana?.uri} size={132} />
-          </View>
+          </Animated.View>
         </LinearGradient>
         <AppText variant="heading">Pregled profilne slike</AppText>
         <View style={[styles.status, { backgroundColor: theme.card }]}>
@@ -85,9 +89,9 @@ export default function PromenaSlike() {
             {izabrana ? 'Izabrana fotografija' : 'Trenutna fotografija'}
           </AppText>
         </View>
-      </View>
+      </Animated.View>
 
-      <View style={styles.dugmad}>
+      <Animated.View entering={FadeInDown.delay(220).duration(420)} style={styles.dugmad}>
         <Button
           title="Izaberi fotografiju"
           variant="soft"
@@ -96,7 +100,7 @@ export default function PromenaSlike() {
         />
         <Button title="Sačuvaj sliku" variant="gradient" onPress={sacuvaj} disabled={!izabrana} loading={salje} />
         <Button title="Otkaži" variant="soft" onPress={() => router.back()} />
-      </View>
+      </Animated.View>
     </Screen>
   );
 }

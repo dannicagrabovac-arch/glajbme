@@ -26,7 +26,7 @@ function Root() {
   }, [spremno]);
 
   if (!spremno) return null;
-  return <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />;
+  return <Stack screenOptions={{ headerShown: false, animation: 'fade', animationDuration: 250 }} />;
 }
 
 export default function RootLayout() {

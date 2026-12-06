@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useMemo, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { MapHeader } from '@/components/map/MapHeader';
 import { RouteMap } from '@/components/map/RouteMap';
@@ -9,6 +9,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { PressableScale } from '@/components/ui/PressableScale';
 import { Fonts, Radius } from '@/constants/theme';
 import { useLokacija } from '@/hooks/use-location';
 import { usePoll } from '@/hooks/use-poll';
@@ -21,10 +22,10 @@ const PREDLOG = 'Vidimo tvoju lokaciju. Volonter je na putu.';
 function VrstaZahteva({ zahtev, onPress }: { zahtev: Zahtev; onPress: () => void }) {
   const theme = useTheme();
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => [styles.vrsta, { backgroundColor: theme.soft, opacity: pressed ? 0.7 : 1 }]}>
+      style={[styles.vrsta, { backgroundColor: theme.soft }]}>
       <Avatar naziv={zahtev.korisnik.naziv} slika={zahtev.korisnik.slika} size={36} />
       <View style={styles.flex}>
         <AppText variant="bodyBold" numberOfLines={1}>
@@ -37,7 +38,7 @@ function VrstaZahteva({ zahtev, onPress }: { zahtev: Zahtev; onPress: () => void
         ) : null}
       </View>
       <Ionicons name="chevron-forward" size={18} color={theme.textMuted} />
-    </Pressable>
+    </PressableScale>
   );
 }
 
