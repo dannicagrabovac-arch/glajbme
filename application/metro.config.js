@@ -4,8 +4,12 @@ const http = require('http');
 const config = getDefaultConfig(__dirname);
 
 // Razvoj: telefon (Expo Go, tunel) vidi samo Metro, pa /api i /uploads
-// prosledjujemo na backend koji radi na portu 8080 (isti računar).
-const BACKEND = { host: '127.0.0.1', port: Number(process.env.BACKEND_PORT) || 8080 };
+// prosledjujemo na backend (podrazumevano isti računar, port 8080).
+// U Docker-u je backend drugi kontejner (BACKEND_HOST=server), lokalno je isti racunar.
+const BACKEND = {
+  host: process.env.BACKEND_HOST || '127.0.0.1',
+  port: Number(process.env.BACKEND_PORT) || 8080,
+};
 
 config.server = {
   ...config.server,

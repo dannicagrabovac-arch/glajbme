@@ -1,0 +1,10 @@
+# Koristi se uz server/Dockerfile (kontekst je koren repozitorijuma)
+.git
+application
+**/node_modules
+**/.env
+server/uploads/*
+server/admin-dist
+server/src/generated
+server/docker-compose.yml
+admin/dist

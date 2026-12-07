@@ -1,0 +1,10 @@
+node_modules
+.expo
+dist
+web-build
+.git
+npm-debug.*
+.env
+.env.*
+Dockerfile
+.dockerignore

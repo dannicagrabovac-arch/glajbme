@@ -1,11 +1,11 @@
 const jwt = require('jsonwebtoken');
+const { adminConfig } = require('../adminConfig');
 
 const KOLACIC = 'admin_token';
 const TRAJANJE_SEKUNDE = 2 * 60 * 60; // 2 sata
 
 function secret() {
-  const s = process.env.ADMIN_JWT_SECRET;
-  return s && s.length >= 32 ? s : null;
+  return adminConfig().tajna;
 }
 
 function napraviToken() {

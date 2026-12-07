@@ -10,6 +10,7 @@ const korisnikRouter = require('./routes/korisnik');
 const dogadjajRouter = require('./routes/dogadjaj');
 const zahtevRouter = require('./routes/zahtev');
 const adminRouter = require('./routes/admin');
+const { adminConfig } = require('./adminConfig');
 
 const app = express();
 const port = process.env.PORT || 8080;
@@ -76,6 +77,10 @@ app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ greska: 'Greska na serveru' });
 });
+
+const admin = adminConfig();
+if (admin.problem) console.warn(`[admin] panel je iskljucen: ${admin.problem}`);
+else console.log('[admin] panel je aktivan na /admin');
 
 app.listen(port, () => {
   console.log(`Server radi na http://localhost:${port}`);

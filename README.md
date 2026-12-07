@@ -110,7 +110,26 @@ glajbme/
     └── src/              rute, kontroleri, middleware
 ```
 
-## Pokretanje
+## Pokretanje jednom komandom (Docker)
+
+Potreban je samo **Docker**. Podiže bazu, server sa admin panelom i Expo aplikaciju:
+
+```bash
+cp .env.example .env        # postavi JWT_SECRET (npr. openssl rand -hex 32) i ADMIN_PASSWORD (najmanje 12 znakova)
+docker compose up --build
+```
+
+- **Server i API:** `http://localhost:8080`, **admin panel:** `http://localhost:8080/admin` (šifra je `ADMIN_PASSWORD`).
+- **Aplikacija:** QR kod za Expo Go je u logovima: `docker compose logs -f app`.
+- Migracije baze se primenjuju same pri svakom pokretanju. Sa `SEED_DB=true` se ubacuju primer događaji.
+- Slike i baza se čuvaju u Docker volumenima (`uploads`, `pgdata`), pa ostaju posle restarta. `docker compose down -v` ih briše.
+- Sva podešavanja (šifra, portovi, baza) su u `.env`, a spisak je u [`.env.example`](.env.example).
+- Aplikacija radi u razvojnom režimu: izmene u `application/` se odmah vide. Posle promene `package.json` pokreni
+  `docker compose down -v && docker compose up --build`.
+
+Bez Docker-a, korak po korak:
+
+### Ručno
 
 Potrebni su **Node.js**, **Docker** i telefon sa aplikacijom [Expo Go](https://expo.dev/go) (ili emulator).
 

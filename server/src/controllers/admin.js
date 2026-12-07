@@ -3,6 +3,7 @@ const { z } = require('zod');
 const prisma = require('../prisma');
 const { sacuvajBase64, obrisiSliku } = require('../middleware/upload');
 const { postaviKolacic, obrisiKolacic, secret } = require('../middleware/adminAuth');
+const { adminConfig } = require('../adminConfig');
 
 const pauza = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -10,7 +11,7 @@ const poljaVolontera = { id: true, naziv: true, email: true, telefon: true, slik
 
 // ---------- Prijava ----------
 async function prijava(req, res) {
-  const hash = process.env.ADMIN_PASSWORD_HASH;
+  const { hash } = adminConfig();
   if (!hash || !secret()) {
     return res.status(503).json({ greska: 'Admin nije podešen na serveru' });
   }
