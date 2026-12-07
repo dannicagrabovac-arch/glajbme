@@ -60,7 +60,8 @@ Aplikacija je nastala za **Beogradski maraton**, ali radi za bilo koju stazu: do
 | **Mapa uživo** | Staza, pozicija trkača i zahtevi za pomoć (svetla i tamna tema) |
 | **Obaveštenja** | Svaka četvrtina staze, trkač u blizini, odgovor volontera |
 | **Događaji sa slikama** | Lista trka sa naslovnom slikom, datumom i dužinom staze |
-| **Nalozi i profil** | Registracija u koracima, uloge, profilna slika, brisanje naloga |
+| **Nalozi i profil** | Registracija trkača u koracima, profilna slika, brisanje naloga |
+| **Admin panel** | Web panel na `/admin`: volonteri i događaji, staza se iscrtava klikom na mapu |
 | **Moderan izgled** | Mekane animacije, tamni režim, jedinstven plavo-zeleni identitet |
 
 ## Tehnologije
@@ -103,6 +104,7 @@ glajbme/
 │       ├── components/   UI komponente i mapa
 │       ├── hooks/        praćenje trke, lokacija, obaveštenja
 │       └── lib/          API klijent, autentikacija, pomoćne funkcije
+├── admin/                React admin panel (servira ga server na /admin)
 └── server/               Express + Prisma backend
     ├── prisma/           šema, migracije, seed
     └── src/              rute, kontroleri, middleware
@@ -121,10 +123,14 @@ npm install
 npm run db:up                 # PostgreSQL u Docker-u
 npm run db:migrate
 npm run db:seed               # opciono: primer događaji sa rutama
+npm run admin:hash            # admin šifra za panel (vidi dole)
+npm run admin:build           # gradi admin panel
 npm run dev                   # http://localhost:8080
 ```
 
-Slika događaja se postavlja komandom `npm run db:slika -- <id događaja> <putanja do slike>`.
+Admin panel: `npm run admin:hash` (unesi šifru, nalepi dve linije u `.env`), pa `npm run admin:build`; panel je na `http://localhost:8080/admin`.
+Volontere i događaje pravi isključivo admin, a trkači se registruju sami u aplikaciji.
+Slika događaja se može postaviti u panelu ili komandom `npm run db:slika -- <id događaja> <putanja do slike>`.
 Spisak endpointa je u [`server/README.md`](server/README.md).
 
 ### 2. Aplikacija

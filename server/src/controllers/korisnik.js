@@ -3,8 +3,6 @@ const jwt = require('jsonwebtoken');
 const prisma = require('../prisma');
 const { sacuvajBase64 } = require('../middleware/upload');
 
-const ULOGE = ['MARATONAC', 'VOLONTER'];
-
 // Nikad ne vracamo lozinku klijentu. Telefon vidi samo vlasnik naloga.
 const javnaPolja = {
   id: true, naziv: true, email: true, uloga: true, slika: true, createdAt: true, updatedAt: true,
@@ -44,8 +42,9 @@ async function registracija(req, res) {
   if (!naziv || !email || !lozinka) {
     return res.status(400).json({ greska: 'naziv, email i lozinka su obavezni' });
   }
-  if (uloga && !ULOGE.includes(uloga)) {
-    return res.status(400).json({ greska: `uloga mora biti jedna od: ${ULOGE.join(', ')}` });
+  // Samoregistracija je samo za trkace; volontere pravi iskljucivo admin
+  if (uloga && uloga !== 'MARATONAC') {
+    return res.status(403).json({ greska: 'Nalog volontera pravi administrator' });
   }
 
   const postoji = await prisma.korisnik.findUnique({ where: { email } });
@@ -56,7 +55,7 @@ async function registracija(req, res) {
       naziv,
       email,
       lozinka: await bcrypt.hash(lozinka, 10),
-      uloga,
+      uloga: 'MARATONAC',
       telefon: telefon || undefined,
       slika: putanjaSlike(req),
     },
@@ -94,10 +93,8 @@ async function ja(req, res) {
 
 // PUT /korisnik  (izmena prijavljenog korisnika: podaci + slika)
 async function izmeni(req, res) {
-  const { naziv, email, lozinka, uloga, telefon } = req.body;
-  if (uloga && !ULOGE.includes(uloga)) {
-    return res.status(400).json({ greska: `uloga mora biti jedna od: ${ULOGE.join(', ')}` });
-  }
+  // Uloga se ne moze menjati preko API-ja (spreciava samopromociju u volontera)
+  const { naziv, email, lozinka, telefon } = req.body;
 
   if (email) {
     const zauzet = await prisma.korisnik.findFirst({
@@ -111,7 +108,6 @@ async function izmeni(req, res) {
     data: {
       naziv,
       email,
-      uloga,
       telefon,
       lozinka: lozinka ? await bcrypt.hash(lozinka, 10) : undefined,
       slika: putanjaSlike(req),

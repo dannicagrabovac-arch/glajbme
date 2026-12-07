@@ -37,5 +37,13 @@ function sacuvajBase64(base64, mime = 'image/jpeg') {
   return ime;
 }
 
+// Brise ranije otpremljenu sliku (samo unutar uploads foldera)
+function obrisiSliku(putanja) {
+  if (typeof putanja !== 'string' || !putanja.startsWith('/uploads/')) return;
+  const ime = path.basename(putanja);
+  fs.rm(path.join(__dirname, '..', '..', 'uploads', ime), { force: true }, () => {});
+}
+
 module.exports = upload;
 module.exports.sacuvajBase64 = sacuvajBase64;
+module.exports.obrisiSliku = obrisiSliku;
