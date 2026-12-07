@@ -20,20 +20,20 @@ export function Dogadjaji({ onOdjava }: { onOdjava: () => void }) {
 
   return (
     <Strana
-      naslov="Događaji"
-      opis="Dodajte događaje i iscrtajte stazu na mapi."
+      naslov="Dogadjaji"
+      opis="Dodajte dogadjaje i iscrtajte stazu na mapi."
       nazad={{ to: '/', tekst: 'Početna' }}
       onOdjava={onOdjava}
       akcija={
         <Link to="/dogadjaji/novi" className="btn gradient" style={{ textDecoration: 'none' }}>
-          {Ikona.plus} Dodaj događaj
+          {Ikona.plus} Dodaj dogadjaj
         </Link>
       }>
       {greska ? <Greska tekst={greska} /> : null}
       {lista && lista.length === 0 ? (
         <div className="prazno">
           {Ikona.zastava}
-          <p>Još nema događaja. Dodajte prvi.</p>
+          <p>Još nema dogadjaja. Dodajte prvi.</p>
         </div>
       ) : null}
       <div className="mreza">
@@ -74,15 +74,15 @@ export function Dogadjaji({ onOdjava }: { onOdjava: () => void }) {
 
       {zaBrisanje ? (
         <Potvrda
-          naslov="Brisanje događaja"
-          tekst={`Događaj „${zaBrisanje.naziv}“ biće trajno obrisan, zajedno sa svim zahtevima za pomoć na njemu. Ovo se ne može vratiti.`}
+          naslov="Brisanje dogadjaja"
+          tekst={`Dogadjaj „${zaBrisanje.naziv}“ biće trajno obrisan, zajedno sa svim zahtevima za pomoć na njemu. Ovo se ne može vratiti.`}
           dugme="Obriši"
           onZatvori={() => setZaBrisanje(null)}
           onPotvrdi={async () => {
             await api.obrisiDogadjaj(zaBrisanje.id);
             setZaBrisanje(null);
             ucitaj();
-            toast.prikazi('Događaj je obrisan.');
+            toast.prikazi('Dogadjaj je obrisan.');
           }}
         />
       ) : null}

@@ -27,8 +27,8 @@ export function Home({ onOdjava }: { onOdjava: () => void }) {
         <Link to="/dogadjaji" className="kartica kartica-link">
           <div className="ikona-krug">{Ikona.zastava}</div>
           <div>
-            <h2>Događaji</h2>
-            <p className="muted">Pogledajte događaje, dodajte nove i uredite staze na mapi.</p>
+            <h2>Dogadjaji</h2>
+            <p className="muted">Pogledajte dogadjaje, dodajte nove i uredite staze na mapi.</p>
           </div>
           <div className="broj-veliki">{brojDogadjaja ?? '–'}</div>
         </Link>

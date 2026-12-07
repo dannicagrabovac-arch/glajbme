@@ -99,7 +99,7 @@ export default function Dogadjaji() {
       setDogadjaji(lista);
       setGreska('');
     } catch (e) {
-      setGreska(e instanceof Error ? e.message : 'Događaji nisu učitani.');
+      setGreska(e instanceof Error ? e.message : 'Dogadjaji nisu učitani.');
     }
   }, []);
 
@@ -108,7 +108,7 @@ export default function Dogadjaji() {
     api
       .dogadjaji()
       .then((lista) => !otkazano && setDogadjaji(lista))
-      .catch((e) => !otkazano && setGreska(e instanceof Error ? e.message : 'Događaji nisu učitani.'));
+      .catch((e) => !otkazano && setGreska(e instanceof Error ? e.message : 'Dogadjaji nisu učitani.'));
     return () => {
       otkazano = true;
     };
@@ -156,7 +156,7 @@ export default function Dogadjaji() {
       <View style={[styles.sadrzaj, styles.sirina]}>
         <Animated.View entering={FadeInDown.delay(80).duration(400)} style={styles.naslov}>
           <View style={styles.naslovRed}>
-            <AppText variant="display">Događaji</AppText>
+            <AppText variant="display">Dogadjaji</AppText>
             {dogadjaji && dogadjaji.length > 0 ? (
               <View style={[styles.brojac, { backgroundColor: theme.primary }]}>
                 <AppText variant="smallBold" style={{ color: theme.onPrimary }}>
@@ -207,7 +207,7 @@ export default function Dogadjaji() {
                 <View style={styles.prazno}>
                   <Ionicons name="calendar-clear-outline" size={44} color={theme.textMuted} />
                   <AppText variant="body" color="textMuted" style={styles.tekstSredina}>
-                    Trenutno nema događaja.
+                    Trenutno nema dogadjaja.
                   </AppText>
                 </View>
               }

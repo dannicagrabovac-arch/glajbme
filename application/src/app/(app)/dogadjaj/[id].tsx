@@ -30,7 +30,7 @@ export default function DogadjajStranica() {
         setDogadjaj(d);
         setGreska('');
       })
-      .catch((e) => !otkazano && setGreska(e instanceof Error ? e.message : 'Događaj nije učitan.'));
+      .catch((e) => !otkazano && setGreska(e instanceof Error ? e.message : 'Dogadjaj nije učitan.'));
     return () => {
       otkazano = true;
     };

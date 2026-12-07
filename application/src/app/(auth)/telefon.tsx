@@ -55,7 +55,7 @@ export default function Telefon() {
       {greska ? <Greska tekst={greska} /> : null}
       <Button title="Završi registraciju" variant="gradient" onPress={zavrsi} loading={salje} />
       <AppText variant="smallBold" color="textMuted" style={styles.sledece}>
-        Sledeće: izbor događaja
+        Sledeće: izbor dogadjaja
       </AppText>
     </AuthLayout>
   );

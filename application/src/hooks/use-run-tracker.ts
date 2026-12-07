@@ -8,7 +8,7 @@ import { duzinaRute, kumulativno, najbliziIndeks } from '@/lib/geo';
 const MAX_UDALJENOST_OD_RUTE = 400;
 
 /**
- * Prati trku: vreme, pređenu razdaljinu (GPS), brzinu i preostalo do cilja.
+ * Prati trku: vreme, predjenu razdaljinu (GPS), brzinu i preostalo do cilja.
  * Pauza zaustavlja vreme i računanje razdaljine.
  */
 export function useRunTracker(ruta: Koordinata[]) {

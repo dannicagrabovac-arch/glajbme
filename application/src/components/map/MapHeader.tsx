@@ -15,7 +15,7 @@ type Props = {
   onLayout: (visina: number) => void;
 };
 
-/** Plutajuće zaglavlje preko mape: nazad, naziv događaja i status. */
+/** Plutajuće zaglavlje preko mape: nazad, naziv dogadjaja i status. */
 export function MapHeader({ natpis, naslov, status, onLayout }: Props) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();

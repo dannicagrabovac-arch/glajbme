@@ -102,7 +102,7 @@ export function RutaMapa({ ruta, onDodaj, onPomeri, onObrisi }: Props) {
     };
   }, []);
 
-  // Usklađivanje linije i tacaka sa stanjem
+  // Uskladjivanje linije i tacaka sa stanjem
   useEffect(() => {
     const m = mapa.current;
     if (!m) return;

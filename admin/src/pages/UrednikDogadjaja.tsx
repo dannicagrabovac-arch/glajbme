@@ -42,7 +42,7 @@ export function UrednikDogadjaja({ onOdjava }: { onOdjava: () => void }) {
         setSlikaUrl(d.slika);
         setUcitano(true);
       })
-      .catch((e) => setGreska(e instanceof Error ? e.message : 'Događaj nije učitan.'));
+      .catch((e) => setGreska(e instanceof Error ? e.message : 'Dogadjaj nije učitan.'));
   }, [id, novi, navigate]);
 
   // Upozorenje pri zatvaranju taba sa nesacuvanim izmenama
@@ -96,7 +96,7 @@ export function UrednikDogadjaja({ onOdjava }: { onOdjava: () => void }) {
 
   async function sacuvaj(e: FormEvent) {
     e.preventDefault();
-    if (naziv.trim().length < 2) return setGreska('Unesite naziv događaja.');
+    if (naziv.trim().length < 2) return setGreska('Unesite naziv dogadjaja.');
     if (ruta.length < 2) return setGreska('Staza mora imati najmanje 2 tačke. Kliknite na mapu da ih postavite.');
     setGreska('');
     setSalje(true);
@@ -121,9 +121,9 @@ export function UrednikDogadjaja({ onOdjava }: { onOdjava: () => void }) {
 
   return (
     <Strana
-      naslov={novi ? 'Novi događaj' : 'Uređivanje događaja'}
+      naslov={novi ? 'Novi dogadjaj' : 'Uredjivanje dogadjaja'}
       opis="Kliknite na mapu da postavite tačke staze. Tačke možete prevlačiti, a desni klik na tačku je briše."
-      nazad={{ to: '/dogadjaji', tekst: 'Događaji' }}
+      nazad={{ to: '/dogadjaji', tekst: 'Dogadjaji' }}
       onOdjava={onOdjava}>
       {!ucitano && !greska ? <p className="muted">Učitavanje...</p> : null}
       {ucitano ? (
@@ -176,7 +176,7 @@ export function UrednikDogadjaja({ onOdjava }: { onOdjava: () => void }) {
 
             {greska ? <Greska tekst={greska} /> : null}
             <button className="btn gradient" disabled={salje}>
-              {salje ? 'Čuvanje...' : novi ? 'Napravi događaj' : 'Sačuvaj izmene'}
+              {salje ? 'Čuvanje...' : novi ? 'Napravi dogadjaj' : 'Sačuvaj izmene'}
             </button>
           </div>
 

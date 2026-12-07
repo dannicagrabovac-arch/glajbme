@@ -37,7 +37,7 @@ function Statistika({ vrednost, jedinica, naziv }: { vrednost: string; jedinica:
 
 /** Savet na osnovu tempa i proteklog vremena. */
 function savet(sekunde: number, brzinaKmh: number | null, imaGps: boolean): string {
-  if (!imaGps) return 'Čekamo GPS signal. Izađi na otvoreno da bismo pratili tempo.';
+  if (!imaGps) return 'Čekamo GPS signal. Izadji na otvoreno da bismo pratili tempo.';
   const minuta = Math.floor(sekunde / 60);
   if (minuta > 0 && minuta % 20 === 0 && sekunde % 60 < 30) return 'Vreme je za vodu. Uzmi gutljaj na sledećem punktu.';
   if (brzinaKmh != null && brzinaKmh > 16) return 'Trčiš brzo. Uspori malo da sačuvaš snagu za kraj.';
@@ -92,7 +92,7 @@ export function TrkacEkran({ dogadjaj }: { dogadjaj: Dogadjaj }) {
       Alert.alert(
         'Lokacija nije dostupna',
         run.dozvola === 'odbijena'
-          ? 'Dozvoli pristup lokaciji u podešavanjima telefona da bi volonter mogao da te pronađe.'
+          ? 'Dozvoli pristup lokaciji u podešavanjima telefona da bi volonter mogao da te pronadje.'
           : 'Sačekaj GPS signal pa pokušaj ponovo.',
       );
       return;
@@ -166,7 +166,7 @@ export function TrkacEkran({ dogadjaj }: { dogadjaj: Dogadjaj }) {
           </View>
 
           <View style={styles.statRed}>
-            <Statistika vrednost={formatKm(run.predjenoKm)} jedinica="km" naziv="Pređeno" />
+            <Statistika vrednost={formatKm(run.predjenoKm)} jedinica="km" naziv="Predjeno" />
             <Statistika vrednost={run.brzinaKmh != null ? formatKm(run.brzinaKmh) : '–'} jedinica="km/h" naziv="Brzina" />
             <Statistika vrednost={formatKm(run.preostaloKm)} jedinica="km" naziv="Preostalo" />
           </View>
