@@ -6,7 +6,7 @@
 
 **Pametna pratnja za maratonce. Pomoć stiže tamo gde je trkaču potrebna.**
 
-Mobilna aplikacija koja povezuje trkače i volontere na trci: trkač jednim dodirom traži pomoć sa tačne lokacije na stazi, a najbliži volonter je odmah obavešten.
+Mobilna aplikacija koja povezuje trkače i volontere na trci: trkač jednim dodirom traži pomoć sa tačne lokacije na stazi, a volonteri je vide na mapi i odgovaraju. Događaje i volontere vodi organizator kroz web admin panel.
 
 <br />
 
@@ -16,6 +16,8 @@ Mobilna aplikacija koja povezuje trkače i volontere na trci: trkač jednim dodi
 ![Express](https://img.shields.io/badge/Express-5-6fc055?style=for-the-badge&logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-19-11a0db?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-7-6fc055?style=for-the-badge&logo=prisma&logoColor=white)
+![React](https://img.shields.io/badge/React_Admin-19-11a0db?style=for-the-badge&logo=react&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-6fc055?style=for-the-badge&logo=docker&logoColor=white)
 
 </div>
 
@@ -30,26 +32,42 @@ Na dugim trkama, poput maratona, trkač koji ostane bez snage, povredi se ili se
 - trkaču daje jasnu sliku trke (tempo, pređeno i preostalo) i ohrabrenje na putu,
 - mu omogućava da jednim dodirom pozove pomoć, uz deljenje uživo lokacije sa staze,
 - volonterima pokazuje na mapi ko traži pomoć i koliko je daleko,
-- zatvara krug: volonter šalje trkaču poruku da pomoć stiže.
+- zatvara krug: volonter šalje trkaču poruku da pomoć stiže,
+- organizatoru daje admin panel u kome sam pravi događaje, crta staze i dodaje volontere.
 
-Aplikacija je nastala za **Beogradski maraton**, ali radi za bilo koju stazu: događaj je samo naziv, datum i niz tačaka rute.
+Aplikacija je nastala za **Beogradski maraton**, ali radi za bilo koju stazu: događaj je samo naziv, datum, slika i niz tačaka rute.
+
+## Tri uloge
+
+| Uloga | Gde radi | Kako dobija nalog |
+|---|---|---|
+| **Trkač** | Mobilna aplikacija | Sam se registruje u aplikaciji |
+| **Volonter** | Mobilna aplikacija | Nalog mu pravi **isključivo admin** (nema samoregistracije) |
+| **Admin** | Web panel na `/admin` | Jedna šifra, koja se postavlja pri pokretanju servera |
 
 ## Kako izgleda upotreba
 
 ### Za trkača
 
-1. Napravi nalog kao **Trkač** i izabere događaj.
-2. Na mapi vidi stazu, svoju poziciju, vreme, tempo, pređenu i preostalu razdaljinu, kao i savete na putu.
-3. Na svaku **četvrtinu staze** stiže obaveštenje sa podrškom i brojem preostalih kilometara.
-4. Ako mu zatreba pomoć, dodirne dugme i njegova lokacija se **u realnom vremenu** deli sa volonterima.
-5. Kad volonter odgovori, stiže mu **obaveštenje** sa porukom.
+1. Registruje se u koracima: ime i email, lozinka, profilna slika (može da se preskoči) i telefon. Na svakom koraku može da se vrati nazad.
+2. Izabere događaj iz liste (sa naslovnom slikom, datumom i dužinom staze).
+3. Na mapi vidi stazu, svoju poziciju, vreme, tempo, pređenu i preostalu razdaljinu, kao i savete na putu.
+4. Na svaku **četvrtinu staze** stiže obaveštenje sa podrškom i brojem preostalih kilometara.
+5. Ako mu zatreba pomoć, dodirne dugme i njegova lokacija se **u realnom vremenu** deli sa volonterima.
+6. Kad volonter odgovori, stiže mu **obaveštenje** sa porukom.
 
 ### Za volontera
 
-1. Napravi nalog kao **Volonter** i izabere događaj na kome pomaže.
+1. Prijavi se nalogom koji mu je napravio admin i izabere događaj na kome pomaže.
 2. Na mapi vidi stazu i **crvene oznake** trkača koji traže pomoć.
 3. Kad je trkač u njegovoj blizini (do 1 km), stiže mu **obaveštenje**.
 4. Otvori zahtev, vidi ime i telefon trkača i jednim dodirom šalje obaveštenje da pomoć stiže.
+
+### Za admina
+
+1. Otvori `/admin` i unese admin šifru.
+2. Bira između **volontera** (lista, dodavanje, izmena, brisanje) i **događaja**.
+3. Za događaj unese naziv, datum i sliku, pa **klikom na mapu postavlja tačke staze**. Tačke se povezuju u liniju i mogu da se pomeraju i brišu.
 
 ## Funkcije
 
@@ -60,9 +78,10 @@ Aplikacija je nastala za **Beogradski maraton**, ali radi za bilo koju stazu: do
 | **Mapa uživo** | Staza, pozicija trkača i zahtevi za pomoć (svetla i tamna tema) |
 | **Obaveštenja** | Svaka četvrtina staze, trkač u blizini, odgovor volontera |
 | **Događaji sa slikama** | Lista trka sa naslovnom slikom, datumom i dužinom staze |
-| **Nalozi i profil** | Registracija trkača u koracima, profilna slika, brisanje naloga |
-| **Admin panel** | Web panel na `/admin`: volonteri i događaji, staza se iscrtava klikom na mapu |
-| **Moderan izgled** | Mekane animacije, tamni režim, jedinstven plavo-zeleni identitet |
+| **Nalozi i profil** | Registracija trkača u koracima, profilna slika, promena slike, brisanje naloga |
+| **Admin panel** | React web panel: volonteri i događaji, crtanje staze na OpenFreeMap mapi (bez API ključa) |
+| **Docker** | Baza, server i aplikacija se podižu jednom komandom |
+| **Moderan izgled** | Mekane animacije, tamni režim, jedinstven plavo-zeleni identitet, font Lato |
 
 ## Tehnologije
 
@@ -78,34 +97,104 @@ Aplikacija je nastala za **Beogradski maraton**, ali radi za bilo koju stazu: do
 **Server** (`server/`)
 
 - [Express](https://expressjs.com) 5 REST API (`/api/v1`)
-- [PostgreSQL](https://www.postgresql.org) 19 u Docker-u i [Prisma](https://www.prisma.io) 7 ORM
-- JWT prijava i `bcrypt` za lozinke, `multer` za slike, uloge `MARATONAC` i `VOLONTER`
+- [PostgreSQL](https://www.postgresql.org) 19 i [Prisma](https://www.prisma.io) 7 ORM
+- JWT prijava i `bcrypt` za lozinke, `zod` za proveru unosa
+- `helmet`, ograničenje pokušaja prijave i slike čuvane u `/uploads`
+
+**Admin panel** (`admin/`)
+
+- [React](https://react.dev) 19, [Vite](https://vite.dev) i TypeScript
+- [MapLibre GL](https://maplibre.org) sa [OpenFreeMap](https://openfreemap.org) podlogom
+- Prijava šifrom kroz `httpOnly` kolačić, CSRF zaštita, sesija od 2 sata
+
+**Okruženje**
+
+- Docker i Docker Compose (baza, server sa panelom, Expo aplikacija)
 
 ## Arhitektura
 
 ```mermaid
 flowchart LR
     T["Trkač<br/>(Expo aplikacija)"] -- "lokacija, zahtev za pomoć" --> S["Express API<br/>/api/v1"]
-    V["Volonter<br/>(Expo aplikacija)"] -- "zahtevi, obaveštenja" --> S
+    V["Volonter<br/>(Expo aplikacija)"] -- "zahtevi, odgovori" --> S
+    A["Admin<br/>(React panel /admin)"] -- "volonteri, događaji, staze" --> S
     S <--> DB[("PostgreSQL<br/>Prisma")]
     S --- U["/uploads<br/>slike"]
+    A -. "podloga mape" .-> M["OpenFreeMap"]
 ```
 
-Aplikacija periodično (na 5 sekundi) osvežava zahteve i poruke, a obaveštenja se prikazuju lokalno na uređaju.
+Aplikacija periodično osvežava podatke (volonter zahteve na 5 sekundi, trkač poruke), a obaveštenja se prikazuju lokalno na uređaju.
+
+### Tok pomoći
+
+```mermaid
+sequenceDiagram
+    actor T as Trkač
+    participant S as Server
+    actor V as Volonter
+    T->>S: Zahtev za pomoć (lokacija, kilometar)
+    loop na 5 sekundi
+        V->>S: Lista zahteva za događaj
+    end
+    S-->>V: Zahtev trkača (obaveštenje ako je do 1 km)
+    V->>S: Poruka "pomoć stiže"
+    S-->>T: Poruka stiže pri sledećem osvežavanju
+    Note over T: Lokalno obaveštenje
+```
+
+### Model podataka
+
+```mermaid
+erDiagram
+    KORISNIK ||--o{ ZAHTEV_ZA_POMOC : "traži"
+    DOGADJAJ ||--o{ ZAHTEV_ZA_POMOC : "na stazi"
+    ZAHTEV_ZA_POMOC ||--o{ PORUKA : "ima"
+    KORISNIK ||--o{ PORUKA : "piše"
+    KORISNIK {
+        int id
+        string naziv
+        string email
+        enum uloga "MARATONAC ili VOLONTER"
+        string slika
+        string telefon
+    }
+    DOGADJAJ {
+        int id
+        string naziv
+        datetime datum
+        string slika
+        json ruta "niz tačaka lat,lng"
+    }
+    ZAHTEV_ZA_POMOC {
+        int id
+        float lat
+        float lng
+        float kilometar
+        enum status "NOV, POSLATO, OTKAZAN"
+    }
+    PORUKA {
+        int id
+        string tekst
+    }
+```
 
 ## Struktura projekta
 
 ```
 glajbme/
+├── docker-compose.yml    baza + server + aplikacija jednom komandom
+├── .env.example          podešavanja za Docker (JWT_SECRET, ADMIN_PASSWORD ...)
 ├── application/          Expo / React Native aplikacija
-│   ├── assets/           logo (GlajbLogo.svg) i slike
+│   ├── Dockerfile        razvojna slika (npm start)
+│   ├── assets/           logo (GlajbLogo.svg), slike i fontovi
 │   └── src/
 │       ├── app/          ekrani (prijava, događaji, podešavanja ...)
 │       ├── components/   UI komponente i mapa
 │       ├── hooks/        praćenje trke, lokacija, obaveštenja
 │       └── lib/          API klijent, autentikacija, pomoćne funkcije
-├── admin/                React admin panel (servira ga server na /admin)
+├── admin/                React admin panel (gradi se i servira sa servera na /admin)
 └── server/               Express + Prisma backend
+    ├── Dockerfile        slika servera sa ugrađenim admin panelom
     ├── prisma/           šema, migracije, seed
     └── src/              rute, kontroleri, middleware
 ```
@@ -120,18 +209,17 @@ docker compose up --build
 ```
 
 - **Server i API:** `http://localhost:8080`, **admin panel:** `http://localhost:8080/admin` (šifra je `ADMIN_PASSWORD`).
-- **Aplikacija:** QR kod za Expo Go je u logovima: `docker compose logs -f app`.
+- **Aplikacija:** QR kod za Expo Go je u logovima (`docker compose logs app --tail 40`). Ako ga ne možeš skenirati, u Expo Go unesi adresu `exps://...` iz reda `Metro:`.
 - Migracije baze se primenjuju same pri svakom pokretanju. Sa `SEED_DB=true` se ubacuju primer događaji.
 - Slike i baza se čuvaju u Docker volumenima (`uploads`, `pgdata`), pa ostaju posle restarta. `docker compose down -v` ih briše.
 - Sva podešavanja (šifra, portovi, baza) su u `.env`, a spisak je u [`.env.example`](.env.example).
 - Aplikacija radi u razvojnom režimu: izmene u `application/` se odmah vide. Posle promene `package.json` pokreni
   `docker compose down -v && docker compose up --build`.
+- Samo izgradnja slika: `docker compose build`.
 
-Bez Docker-a, korak po korak:
+## Ručno pokretanje (bez Docker-a za server)
 
-### Ručno
-
-Potrebni su **Node.js**, **Docker** i telefon sa aplikacijom [Expo Go](https://expo.dev/go) (ili emulator).
+Potrebni su **Node.js**, **Docker** (samo za bazu) i telefon sa aplikacijom [Expo Go](https://expo.dev/go) (ili emulator).
 
 ### 1. Server
 
@@ -142,13 +230,12 @@ npm install
 npm run db:up                 # PostgreSQL u Docker-u
 npm run db:migrate
 npm run db:seed               # opciono: primer događaji sa rutama
-npm run admin:hash            # admin šifra za panel (vidi dole)
+npm run admin:hash            # admin šifra za panel (unesi šifru, nalepi dve linije u .env)
 npm run admin:build           # gradi admin panel
 npm run dev                   # http://localhost:8080
 ```
 
-Admin panel: `npm run admin:hash` (unesi šifru, nalepi dve linije u `.env`), pa `npm run admin:build`; panel je na `http://localhost:8080/admin`.
-Volontere i događaje pravi isključivo admin, a trkači se registruju sami u aplikaciji.
+Admin panel je na `http://localhost:8080/admin`. Volontere i događaje pravi isključivo admin, a trkači se registruju sami u aplikaciji.
 Slika događaja se može postaviti u panelu ili komandom `npm run db:slika -- <id događaja> <putanja do slike>`.
 Spisak endpointa je u [`server/README.md`](server/README.md).
 
@@ -170,7 +257,9 @@ Ako server radi na drugoj adresi, postavi `EXPO_PUBLIC_API_URL`.
 ## Napomene
 
 - Obaveštenja su lokalna i rade dok je aplikacija otvorena ili tek spuštena u pozadinu. Za obaveštenja kad je aplikacija zatvorena potrebni su push servis i „development build“.
+- Expo Go ne mora da sadrži sve native module: ako `expo-notifications` nije dostupan, aplikacija radi dalje, samo bez obaveštenja. Za sve funkcije koristi „development build“.
 - Ikona aplikacije se vidi tek u pravom buildu, ne u Expo Go.
+- Admin panel je podešen za HTTP (razvoj). Iza HTTPS-a postavi `ADMIN_COOKIE_SECURE=true`.
 - Projekat je u aktivnom razvoju.
 
 ## Licenca

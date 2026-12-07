@@ -14,6 +14,10 @@ npm run db:slika -- 4 ./slika.jpg   # opciono: slika za dogadjaj (id, putanja)
 npm run dev                 # http://localhost:8080
 ```
 
+## Docker
+
+Server se izgradi iz korena repozitorijuma (slika sadrži i admin panel). Najlakše je kroz `docker-compose.yml` u korenu (`docker compose up --build`), a podešavanja su promenljive okruženja: obavezni `JWT_SECRET` i `ADMIN_PASSWORD` (ili `ADMIN_PASSWORD_HASH`), opciono `ADMIN_JWT_SECRET`, `ADMIN_COOKIE_SECURE`, `JWT_EXPIRES_IN`, `SEED_DB`. Pri startu kontejner sam primeni migracije.
+
 ## Endpointi (`/api/v1`)
 
 | Metod  | Putanja            | Auth             | Opis |
