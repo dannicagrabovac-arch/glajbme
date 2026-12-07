@@ -99,6 +99,8 @@ export const api = {
     lozinka: string;
     uloga: Uloga;
     telefon?: string;
+    slikaBase64?: string;
+    slikaTip?: string;
   }) => request<Prijavljen>('POST', '/korisnik', podaci),
   ja: () => request<Korisnik>('GET', '/korisnik/me'),
   // Slika ide kao base64 u JSON-u (isti put kao prijava), bez multipart upload-a

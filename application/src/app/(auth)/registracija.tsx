@@ -34,7 +34,7 @@ export default function Registracija() {
   }
 
   return (
-    <AuthLayout naslov="Napravite novi nalog" opis="Unesite vaše podatke da bi ste napravili novi nalog">
+    <AuthLayout nazad korak={1} naslov="Napravite novi nalog" opis="Unesite vaše podatke da bi ste napravili novi nalog">
       <Input value={naziv} onChangeText={setNaziv} icon="person-outline"
         placeholder="Ime Prezime" autoComplete="name" textContentType="name" />
       <Input

@@ -10,6 +10,8 @@ export type NacrtNaloga = {
   email: string;
   uloga: Uloga;
   lozinka: string;
+  /** izabrana profilna slika (opciono) */
+  slika: { uri: string; base64: string; mime: string } | null;
 };
 
 type AuthState = {
@@ -80,7 +82,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       registracija: async (telefon) => {
         const { naziv, email, lozinka, uloga } = nacrt;
         if (!naziv || !email || !lozinka || !uloga) throw new Error('Podaci o nalogu nisu potpuni.');
-        const r = await api.registracija({ naziv, email, lozinka, uloga, telefon });
+        const r = await api.registracija({
+          naziv,
+          email,
+          lozinka,
+          uloga,
+          telefon,
+          slikaBase64: nacrt.slika?.base64,
+          slikaTip: nacrt.slika?.mime,
+        });
         await prihvati(r.korisnik, r.token);
       },
       odjava,

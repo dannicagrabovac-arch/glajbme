@@ -20,11 +20,11 @@ export default function Lozinka() {
     if (lozinka.length < 6) return setGreska('Šifra mora imati najmanje 6 znakova.');
     if (lozinka !== potvrda) return setGreska('Šifre se ne poklapaju.');
     postaviNacrt({ lozinka });
-    router.push('/telefon');
+    router.push('/profilna-slika');
   }
 
   return (
-    <AuthLayout naslov="Unesite šifru" opis="Unesite novu šifru i potvrdite je">
+    <AuthLayout nazad korak={2} naslov="Unesite šifru" opis="Unesite novu šifru i potvrdite je">
       <Input value={lozinka} onChangeText={setLozinka} icon="lock-closed-outline" placeholder="Šifra" secureTextEntry textContentType="newPassword" />
       <Input
         value={potvrda}

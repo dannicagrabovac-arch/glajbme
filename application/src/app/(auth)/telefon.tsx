@@ -32,15 +32,14 @@ export default function Telefon() {
 
   return (
     <AuthLayout
+      nazad
+      korak={4}
       naslov="Dodaj broj telefona"
       opis={
         nacrt.uloga === 'VOLONTER'
           ? 'Unesi kontakt telefon da te organizatori mogu kontaktirati.'
           : 'Unesi kontakt telefon da volonter može da te kontaktira ako zatražiš pomoć.'
       }>
-      <AppText variant="label" color="accent" style={styles.korak}>
-        Korak 3 od 3
-      </AppText>
       <Input
         label="Broj telefona"
         icon="call-outline"
@@ -63,6 +62,5 @@ export default function Telefon() {
 }
 
 const styles = StyleSheet.create({
-  korak: { textAlign: 'center' },
   sledece: { textAlign: 'center' },
 });
