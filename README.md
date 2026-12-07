@@ -254,6 +254,10 @@ a inače može i običan `npx expo start`.
 Metro u razvoju prosleđuje `/api` i `/uploads` na server (port 8080), pa aplikacija radi i preko tunela bez dodatnog podešavanja.
 Ako server radi na drugoj adresi, postavi `EXPO_PUBLIC_API_URL`.
 
+## Dokumentacija
+
+Tehnička dokumentacija je u folderu [`docs/`](docs/README.md): [razvoj](docs/razvoj.md), [arhitektura](docs/arhitektura.md), [API](docs/api.md), [baza](docs/baza.md), [mobilna aplikacija](docs/aplikacija.md), [admin panel](docs/admin-panel.md) i [bezbednost](docs/bezbednost.md).
+
 ## Napomene
 
 - Obaveštenja su lokalna i rade dok je aplikacija otvorena ili tek spuštena u pozadinu. Za obaveštenja kad je aplikacija zatvorena potrebni su push servis i „development build“.
