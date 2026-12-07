@@ -178,6 +178,38 @@ erDiagram
     }
 ```
 
+### Izvoz i učitavanje baze
+
+U folderu [`baza/`](baza/) nalaze se izvezena PostgreSQL baza ([`glajbme.sql`](baza/glajbme.sql)) i [opis baze](baza/opis_baze.md) (ER dijagram, tabele i veze).
+
+Fajl `glajbme.sql` pravi samo tabele, ne i samu bazu, pa prvo napravi praznu bazu, pa u nju učitaj fajl.
+
+Sa Docker-om (kontejner `glajbme-postgres`):
+
+```bash
+docker exec glajbme-postgres psql -U glajbme -d postgres -c "CREATE DATABASE glajbme_test"
+docker exec -i glajbme-postgres psql -U glajbme -d glajbme_test < baza/glajbme.sql
+```
+
+Sa lokalno instaliranim PostgreSQL-om:
+
+```bash
+createdb -U glajbme glajbme
+psql -U glajbme -d glajbme -f baza/glajbme.sql
+```
+
+Provera (treba da se vidi svih 5 tabela):
+
+```bash
+docker exec glajbme-postgres psql -U glajbme -d glajbme_test -c '\dt'
+```
+
+Novi izvoz trenutne baze:
+
+```bash
+docker exec glajbme-postgres pg_dump -U glajbme -d glajbme --no-owner --no-privileges > baza/glajbme.sql
+```
+
 ## Struktura projekta
 
 ```
@@ -192,6 +224,7 @@ glajbme/
 │       ├── components/   UI komponente i mapa
 │       ├── hooks/        praćenje trke, lokacija, obaveštenja
 │       └── lib/          API klijent, autentikacija, pomoćne funkcije
+├── baza/                 izvezena baza (glajbme.sql) i opis baze
 ├── admin/                React admin panel (gradi se i servira sa servera na /admin)
 └── server/               Express + Prisma backend
     ├── Dockerfile        slika servera sa ugrađenim admin panelom
